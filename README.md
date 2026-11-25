@@ -18,6 +18,7 @@ cd ~/.dotfiles
 | `nvim` | Neovim configuration (`~/.config/nvim/`) |
 | `fish` | Fish shell config, functions, and plugins (`~/.config/fish/`) |
 | `ghostty` | Ghostty terminal configuration (`~/.config/ghostty/`) |
+| `rex` | Rex terminal helpers (`~/.config/rex/`); run `~/.config/rex/sync-ghostty-theme` to import Ghostty's light/dark themes (needs Rex Remote Control on) |
 | `tmux` | Tmux configuration (`~/.tmux.conf`) |
 | `claude` | Portable Claude Code assets and a settings example (`~/.claude/`) |
 

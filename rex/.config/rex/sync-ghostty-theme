@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Import the light/dark themes named in Ghostty's config into Rex.app, so both
+# terminals share one source of truth: the `theme =` line in ghostty/config.
+#
+# Rex keeps themes in its app settings, not in init.lua, so this goes through
+# client actions. They need Remote Control on: Rex > Settings > General.
+set -euo pipefail
+
+ghostty_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+builtin_dir="/Applications/Ghostty.app/Contents/Resources/ghostty/themes"
+
+theme_line=$(grep -E '^[[:space:]]*theme[[:space:]]*=' "$ghostty_dir/config" | tail -n 1 | cut -d= -f2-)
+theme_line=$(echo "$theme_line" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+
+resolve() {
+    local name=$1
+    for dir in "$ghostty_dir/themes" "$builtin_dir"; do
+        if [ -f "$dir/$name" ]; then
+            printf '%s\n' "$dir/$name"
+            return
+        fi
+    done
+    echo "theme not found: $name" >&2
+    exit 1
+}
+
+# `theme = light:A,dark:B` imports both; a bare `theme = A` imports just one.
+IFS=, read -ra entries <<< "$theme_line"
+for entry in "${entries[@]}"; do
+    name=${entry#*:}
+    path=$(resolve "$name")
+    echo "rex: importing $name"
+    rex do client.theme.import path="$path"
+done
