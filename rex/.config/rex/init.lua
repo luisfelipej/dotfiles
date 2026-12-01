@@ -1,8 +1,9 @@
--- Rex runs on its defaults; the only addition is ctrl+a>c to open Claude.
+-- tmux-style ctrl+a prefix on top of Rex's defaults.
 
--- ctrl+a is a chord prefix now, so pressing it twice sends a real ctrl+a
--- (beginning of line in the shell).
+-- Pressing the prefix twice sends a real ctrl+a (beginning of line in the shell).
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
+rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+a>d", "pane.split", { direction = "down" })
 
 -- ===== Claude en tab nueva, en el mismo directorio del pane actual =====
 rex.action{
