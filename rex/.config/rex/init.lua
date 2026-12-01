@@ -1,20 +1,8 @@
+-- Rex runs on its defaults; the only addition is ctrl+a>c to open Claude.
+
+-- ctrl+a is a chord prefix now, so pressing it twice sends a real ctrl+a
+-- (beginning of line in the shell).
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
-rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
-rex.bind("ctrl+a>d", "pane.split", { direction = "down" })
-rex.bind("cmd+enter", "client.window.fullscreen.toggle")
-
--- ===== Migrated from tmux (~/.tmux.conf) =====
--- ctrl+a>ctrl+a, ctrl+a>v and ctrl+a>d (lines 82, 86, 87) are already bound
--- identically above; the existing lines were kept by decision.
--- Everything else in ~/.tmux.conf has no Rex counterpart (see migration report).
-
--- ===== Migrated from Herdr (~/.config/herdr/config.toml) =====
--- ctrl+a>d (split_horizontal, line 46) is already bound identically above;
--- the existing line was kept by decision.
-
--- ===== Migrated from Ghostty (~/.config/ghostty/config) =====
--- cmd+enter (toggle_fullscreen, line 29) is already bound identically above;
--- the existing line was kept by decision.
 
 -- ===== Claude en tab nueva, en el mismo directorio del pane actual =====
 rex.action{
